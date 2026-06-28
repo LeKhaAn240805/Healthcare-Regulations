@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q&amp;A Luat 15/2023 + ND 96/2023 + TT 32/2023</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── SIDEBAR ──────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#2563eb"/>
+          <path d="M16 6C10.477 6 6 10.477 6 16s4.477 10 10 10 10-4.477 10-10S21.523 6 16 6z" fill="white" fill-opacity="0.2"/>
+          <path d="M16 8v8l5 3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 16h12M10 20h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div>
+        <h2>LuatY-te AI</h2>
+        <p>Luat 15 + ND 96 + TT 32</p>
+      </div>
+    </div>
+    <button class="sidebar-close" id="sidebarClose" title="Dong">✕</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-item active" id="navChat" onclick="switchTab('chat')">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+      </span>
+      Hoi dap
+    </button>
+    <button class="nav-item" id="navArticles" onclick="switchTab('articles')">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+      </span>
+      Tra cuu Dieu luat
+    </button>
+    <button class="nav-item" id="navFaq" onclick="switchTab('faq')">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </span>
+      FAQ thuong gap
+    </button>
+    <button class="nav-item" id="navStats" onclick="switchTab('stats')">
+      <span class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      </span>
+      Thong ke
+    </button>
+  </nav>
+
+  <div class="sidebar-info">
+    <div class="info-badge">
+      <span class="badge-dot"></span>
+      <span id="sysStatus">Dang ket noi…</span>
+    </div>
+    <p class="info-text">
+      Luat 15/2023/QH15<br/>
+      ND 96/2023/ND-CP<br/>
+      TT 32/2023/TT-BYT<br/>
+      Hieu luc: 01/01/2024
+    </p>
+  </div>
+</aside>
+
+<!-- ── OVERLAY ─────────────────────────────────────────────── -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ── MAIN ──────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Header -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" onclick="openSidebar()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <h1 class="topbar-title">Hoi dap Phap luat Y te — Luat 15/2023 + ND 96/2023 + TT 32/2023</h1>
+    <button class="clear-btn" onclick="clearChat()" title="Xoa lich su">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+    </button>
+  </header>
+
+  <!-- ── TAB: CHAT ─────────────────────────────────────── -->
+  <section class="tab-panel active" id="tab-chat">
+
+    <div class="chat-container" id="chatContainer">
+      <div class="message bot-message" id="welcomeMsg">
+        <div class="avatar bot-avatar">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 6C10.477 6 6 10.477 6 16s4.477 10 10 10 10-4.477 10-10S21.523 6 16 6z" fill="#2563eb" fill-opacity="0.2"/>
+            <path d="M16 8v8l5 3" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 16h12M10 20h8" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="bubble">
+          <p><strong>Xin chao!</strong> Toi la tro ly AI phap ly chuyen ve <strong>3 van ban y te</strong>:</p>
+          <ul>
+            <li><strong>Luat 15/2023/QH15</strong> — Luat Kham benh, chua benh</li>
+            <li><strong>ND 96/2023/ND-CP</strong> — Huong dan chi tiet Luat</li>
+            <li><strong>TT 32/2023/TT-BYT</strong> — Quy dinh chi tiet cu the</li>
+          </ul>
+          <p>Toi tra loi dua tren <strong>trich dan chinh xac</strong> tu cac van ban phap luat. Dưới mỗi câu trả lời sẽ hiển thị nguồn tham chiếu.</p>
+          <p>Toi co the giup ban tra cuu:</p>
+          <ul>
+            <li>Quyen va nghia vu cua nguoi benh</li>
+            <li>Dieu kien hanh nghe, giay phep hanh nghe</li>
+            <li>Quy dinh co so kham chua benh tu nhan</li>
+            <li>Hanh vi bi nghiem cam va y duc</li>
+            <li>Cap nhat kien thuc y khoa lien tuc</li>
+            <li>Pham vi hanh nghe theo tung chuc danh</li>
+          </ul>
+          <div class="quick-questions">
+            <p><em>Cau hoi nhanh:</em></p>
+            <button class="quick-btn" onclick="sendQuick('Giay phep hanh nghe co thoi han bao lau?')">Giay phep hanh nghe co thoi han bao lau?</button>
+            <button class="quick-btn" onclick="sendQuick('Nguoi benh co nhung quyen gi?')">Nguoi benh co nhung quyen gi?</button>
+            <button class="quick-btn" onclick="sendQuick('Nhung hanh vi nao bi nghiem cam trong kham chua benh?')">Hanh vi bi nghiem cam?</button>
+            <button class="quick-btn" onclick="sendQuick('Cap nhat kien thuc y khoa lien tuc bang hinh thuc nao?')">Cap nhat kien thuc y khoa lien tuc?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-bar">
+      <div class="chat-controls">
+        <label for="scopeFilter">Pham vi tra cuu:</label>
+        <select id="scopeFilter">
+          <option value="all" selected>Tat ca (Luat + ND96 + TT32)</option>
+          <option value="law">Chi Luat 15/2023/QH15</option>
+          <option value="decree">Chi ND 96/2023/ND-CP</option>
+          <option value="thongtu">Chi TT 32/2023/TT-BYT</option>
+        </select>
+      </div>
+      <div class="input-wrapper">
+        <textarea
+          id="questionInput"
+          placeholder="Nhap cau hoi phap ly ve Luat 15, ND96 hoac TT32…"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Gui (Enter)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+      <p class="disclaimer">⚠️ Thong tin chi mang tinh tham khao. Hay tham van chuyen gia phap ly cho cac van de quan trong.</p>
+    </div>
+  </section>
+
+  <!-- ── TAB: ARTICLES ────────────────────────────────── -->
+  <section class="tab-panel" id="tab-articles">
+    <div class="panel-header">
+      <h2>Tra cuu Dieu luat</h2>
+      <div class="search-bar">
+        <select id="articleSourceFilter" onchange="searchArticles()">
+          <option value="all">Tat ca van ban</option>
+          <option value="law">Luat 15/2023/QH15</option>
+          <option value="decree">ND 96/2023/ND-CP</option>
+          <option value="thongtu">TT 32/2023/TT-BYT</option>
+        </select>
+        <input type="text" id="articleSearch" placeholder="Tim kiem dieu luat…" oninput="searchArticles()" />
+        <select id="chapterFilter" onchange="searchArticles()">
+          <option value="">Tat ca chuong</option>
+        </select>
+      </div>
+    </div>
+    <div class="articles-grid" id="articlesGrid">
+      <div class="loading-spinner">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin-icon"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+        Dang tai du lieu…
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TAB: FAQ ─────────────────────────────────────── -->
+  <section class="tab-panel" id="tab-faq">
+    <div class="panel-header">
+      <h2>FAQ — Cau hoi Thuong gap</h2>
+      <div class="search-bar">
+        <input type="text" id="faqSearch" placeholder="Tim kiem cau hoi…" oninput="searchFAQs()" />
+      </div>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="loading-spinner">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin-icon"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+        Dang tai cau hoi thuong gap…
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TAB: STATS ──────────────────────────────────── -->
+  <section class="tab-panel" id="tab-stats">
+    <div class="panel-header">
+      <h2>Thong ke Dataset</h2>
+    </div>
+    <div class="stats-grid" id="statsGrid">
+      <div class="loading-spinner">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin-icon"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+        Dang tai thong ke…
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── ARTICLE MODAL ─────────────────────────────────── -->
+<div class="modal-overlay" id="articleModal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

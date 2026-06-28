@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env
+venv/
+.venv/
+env/
+
+# VSCode
+.vscode/
+
+# Models & checkpoints
+save/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+optimizer.pt
+
+# HuggingFace cache
+hub/
+.cache/
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
